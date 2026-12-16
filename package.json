@@ -1,13 +1,14 @@
 {
   "name": "htskit-tariff-mcp",
   "version": "1.0.0",
+  "mcpName": "io.github.wosenkeji-creator/htskit-tariff-mcp",
   "description": "MCP Server connecting AI agents to the HTSKit 2026 US Tariff & Landed Cost API (HTS code lookup, landed cost calculation, and multi-origin tariff comparison).",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "htskit-tariff-mcp": "./dist/index.js"
+    "htskit-tariff-mcp": "dist/index.js"
   },
   "files": [
     "dist",
@@ -30,7 +31,7 @@
   "homepage": "https://htskit.com/api-mcp",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wosenkeji-creator/htskit-tariff-mcp.git"
+    "url": "git+https://github.com/wosenkeji-creator/htskit-tariff-mcp.git"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
