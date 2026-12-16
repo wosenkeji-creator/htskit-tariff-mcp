@@ -1,0 +1,51 @@
+{
+  "name": "htskit-tariff-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server connecting AI agents to the HTSKit 2026 US Tariff & Landed Cost API (HTS code lookup, landed cost calculation, and multi-origin tariff comparison).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "htskit-tariff-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "tariff",
+    "hts",
+    "customs",
+    "landed-cost",
+    "import-duty",
+    "ecommerce"
+  ],
+  "homepage": "https://htskit.com/api-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wosenkeji-creator/htskit-tariff-mcp.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "start": "node ./dist/index.js",
+    "dev": "tsc -w -p tsconfig.json",
+    "test": "node --test tests/*.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

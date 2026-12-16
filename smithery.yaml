@@ -1,0 +1,28 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      htskitApiKey:
+        type: string
+        title: HTSKit API Key
+        description: Optional Pro API key from https://htskit.com/api-mcp. Omit to use the free daily tier.
+      htskitApiBaseUrl:
+        type: string
+        title: HTSKit API Base URL
+        default: https://htskit.com
+        description: Base URL for the HTSKit Tariff & Landed Cost API.
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'htskit-tariff-mcp'],
+      env: {
+        ...(config.htskitApiKey ? { HTSKIT_API_KEY: config.htskitApiKey } : {}),
+        ...(config.htskitApiBaseUrl ? { HTSKIT_API_BASE_URL: config.htskitApiBaseUrl } : {}),
+      },
+    })
+  exampleConfig:
+    htskitApiBaseUrl: https://htskit.com
